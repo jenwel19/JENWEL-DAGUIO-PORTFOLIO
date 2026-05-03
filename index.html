@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>JENWEL C. DAGUIO | BSIT-2C Portfolio</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- RESET & GLOBAL - PINK & PURPLE MIX ---------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: radial-gradient(circle at 30% 10%, #1a0a2e, #0d051a);
+      font-family: 'Inter', sans-serif;
+      color: #F5EEFF;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    /* Glitter Effect - pink/purple sparkles */
+    .glitter-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+    .sparkle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: radial-gradient(circle, #ff9acb, #c084fc);
+      border-radius: 50%;
+      opacity: 0;
+      animation: glitterDrift 6s ease-out forwards;
+    }
+    @keyframes glitterDrift {
+      0% { transform: translateY(0) scale(0.5); opacity: 0; }
+      30% { opacity: 0.7; }
+      100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+    }
+    /* Sections */
+    section {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem 2rem;
+      transition: opacity 0.4s ease;
+    }
+    section.hidden { display: none; }
+    .glass-panel {
+      max-width: 1400px;
+      width: 100%;
+      background: rgba(25, 12, 45, 0.65);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 120, 200, 0.4);
+      box-shadow: 0 25px 45px -12px rgba(156, 42, 156, 0.3);
+      padding: 2rem;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #FFB6D9, #D8B4FE, #F472B6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 15px rgba(216, 180, 254, 0.3);
+    }
+    h2 {
+      font-size: 1.5rem;
+      margin: 0.5rem 0;
+      background: linear-gradient(135deg, #f0a6ca, #c084fc);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 500;
+    }
+    .sub {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      border-left: 2px solid #ff99cc;
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+      color: #e9c4ff;
+    }
+    /* Navigation Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+    .card {
+      background: rgba(45, 25, 70, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 1.2rem;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: 1px solid rgba(216, 180, 254, 0.4);
+      font-weight: 500;
+      color: #ffe0f0;
+    }
+    .card:hover {
+      background: rgba(244, 114, 182, 0.25);
+      border-color: #f472b6;
+      transform: translateX(6px);
+      box-shadow: 0 5px 20px rgba(244, 114, 182, 0.2);
+    }
+    .btn-back {
+      background: rgba(216, 180, 254, 0.2);
+      border: 1px solid rgba(255, 154, 203, 0.6);
+      padding: 0.6rem 1.5rem;
+      border-radius: 2.5rem;
+      color: #FFE4F0;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 1.8rem;
+      display: inline-block;
+      font-size: 0.85rem;
+    }
+    .btn-back:hover { background: #f472b6cc; transform: translateY(-2px); border-color: #ffb6d9; }
+    /* Contact bar */
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(216, 180, 254, 0.3);
+      font-size: 0.8rem;
+      color: #f0c0e0;
+    }
+    /* ========== MODULES GRID - PERFECT IMAGE FIT ========== */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .module-card {
+      background: rgba(30, 18, 50, 0.8);
+      border-radius: 1.2rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(216, 180, 254, 0.3);
+      cursor: pointer;
+    }
+    .module-card:hover {
+      transform: translateY(-8px);
+      border-color: #f472b6;
+      box-shadow: 0 20px 30px -12px rgba(244, 114, 182, 0.4);
+    }
+    .module-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2a1a44, #1a0a30);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .module-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0d0520;
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .module-card:hover .module-img img {
+      transform: scale(1.02);
+    }
+    /* Badge for combined module */
+    .combined-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, #f472b6, #c084fc);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: white;
+      z-index: 2;
+      backdrop-filter: blur(4px);
+    }
+    /* Lightbox overlay */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(25, 10, 40, 0.95);
+      backdrop-filter: blur(16px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85%;
+      object-fit: contain;
+      border-radius: 1rem;
+      box-shadow: 0 0 40px rgba(244, 114, 182, 0.5);
+      border: 2px solid #f472b6;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      background: rgba(244, 114, 182, 0.5);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .lightbox-close:hover { background: #f472b6; transform: scale(1.1); }
+    .module-info {
+      padding: 1rem 1.2rem 1.2rem;
+    }
+    .module-title {
+      font-weight: 700;
+      font-size: 1rem;
+      background: linear-gradient(135deg, #ffbfdf, #d8b4fe);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .module-desc {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      line-height: 1.4;
+      color: #e0c8f0;
+    }
+    /* ========== PROCESS GALLERY ========== */
+    .process-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+    .process-card {
+      flex: 1;
+      min-width: 300px;
+      max-width: 380px;
+      background: rgba(30, 18, 50, 0.8);
+      border-radius: 1.2rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(216, 180, 254, 0.3);
+      cursor: pointer;
+    }
+    .process-card:hover {
+      transform: translateY(-8px);
+      border-color: #f472b6;
+      box-shadow: 0 20px 30px -12px rgba(244, 114, 182, 0.4);
+    }
+    .process-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #1f1038;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .process-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0d0520;
+      transition: transform 0.35s ease;
+    }
+    .process-card:hover .process-img img {
+      transform: scale(1.02);
+    }
+    .process-info {
+      padding: 1rem 1.2rem 1.2rem;
+    }
+    .process-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffbfdf, #d8b4fe);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.4rem;
+    }
+    .process-card p {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      line-height: 1.4;
+      color: #e0c8f0;
+    }
+    /* Placeholder styling */
+    .img-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #2a1a44, #1a0a30);
+      color: #f472b6;
+      font-size: 2.5rem;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .img-placeholder span {
+      font-size: 0.7rem;
+      color: #c084fc;
+    }
+    .img-note {
+      background: rgba(216, 180, 254, 0.1);
+      border-radius: 0.8rem;
+      padding: 0.7rem;
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      text-align: center;
+      border: 1px dashed #f472b6;
+      color: #e0c0f0;
+    }
+    @media (max-width: 680px) {
+      .glass-panel { padding: 1.2rem; }
+      h1 { font-size: 1.8rem; }
+      .modules-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+      .module-img { aspect-ratio: 16 / 9; }
+      .process-gallery { flex-direction: column; align-items: center; }
+      .process-card { max-width: 100%; }
+      .lightbox img { max-width: 95%; max-height: 80%; }
+    }
+  </style>
+</head>
+<body>
+<div class="glitter-container" id="glitterContainer"></div>
+
+<!-- Lightbox for full image view -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-close" onclick="closeLightbox()">✕</div>
+  <img id="lightbox-img" src="" alt="Full size view">
+</div>
+
+<!-- COVER PAGE -->
+<section id="coverSection">
+  <div class="glass-panel">
+    <h1>✦ JENWEL C. DAGUIO ✦</h1>
+    <h2>BSIT-2C</h2>
+    <div class="sub">☽☾ GE ELEC 3 ☽☾</div>
+    <div class="cards-grid">
+      <div class="card" onclick="navigateTo('artistSection')"><span>🎨 Artist Statement</span><span>→</span></div>
+      <div class="card" onclick="navigateTo('modulesSection')"><span>📁 Modules (1–11)</span><span>→</span></div>
+      <div class="card" onclick="navigateTo('processSection')"><span>🔄 Process Documentation</span><span>→</span></div>
+    </div>
+    <div class="contact-bar">
+      <span>📧 jenwelchansingdaguio.19@gmail.com</span>
+    </div>
+    <div style="text-align:center; margin-top:1rem; font-size:0.7rem; opacity:0.6; color:#c084fc;">BSIT-2C · Digital Portfolio</div>
+  </div>
+</section>
+
+<!-- ARTIST STATEMENT -->
+<section id="artistSection" class="hidden">
+  <div class="glass-panel">
+    <h1>🎨 Artist Statement</h1>
+    <div class="sub">JENWEL C. DAGUIO · BSIT-2C</div>
+    <p style="line-height:1.7; margin:1rem 0; font-size:0.95rem; color:#f0e0ff;">
+      As a BSIT student and digital creator, I merge technology with visual storytelling. My work explores the duality of darkness and cuteness — what I call "kawaii dark" — where melancholy meets playful symbolism. Each module in this portfolio reflects my journey through digital collage, observational drawing, abstract composition, and Filipino-inspired design. I believe art is a dialogue between emotion and technique; my process involves iterative sketching, color psychology, and digital experimentation. This collection of 11 modules demonstrates my growth in translating conceptual ideas into tangible visual narratives, from infographics to meme series. I strive to create pieces that resonate with both nostalgia and contemporary digital culture.
+    </p>
+    <p style="font-style:italic; margin-top:0.5rem; color:#f0a6ca;">✦ "Where shadows bloom, creativity follows." ✦</p>
+    <button class="btn-back" onclick="navigateTo('coverSection')">← Back</button>
+  </div>
+</section>
+
+<!-- MODULES 1–11 (Module 6-7 Combined into one) -->
+<section id="modulesSection" class="hidden">
+  <div class="glass-panel">
+    <h1>📁 Module Outputs (1–11)</h1>
+    <div class="sub">Creative Works · Required Projects · Click any image to enlarge</div>
+    <div class="modules-grid" id="modulesContainer"></div>
+    <div class="img-note">
+       ꧁꧂
+    </div>
+    <button class="btn-back" onclick="navigateTo('coverSection')">← Back to Cover</button>
+  </div>
+</section>
+
+<!-- PROCESS DOCUMENTATION (3 images) -->
+<section id="processSection" class="hidden">
+  <div class="glass-panel">
+    <h1>🔄 Process Documentation</h1>
+    <div class="sub">3 Selected Works · Sketches & Iterations · Click to enlarge</div>
+    <div class="process-gallery" id="processGallery"></div>
+    <div class="img-note">
+      ꧁꧂
+    </div>
+    <button class="btn-back" onclick="navigateTo('coverSection')">← Back to Cover</button>
+  </div>
+</section>
+
+<script>
+  // ============================================================
+  // 📷 IMAGE FILE NAMES - CHANGE THESE TO YOUR ACTUAL IMAGE NAMES
+  // Module 6-7 is now combined into a single "Drawing or Painting Artwork"
+  // ============================================================
+  const MODULE_IMAGES = {
+    1: "https://uploads.onecompiler.io/43b6p73c4/44mvdp74r/10724.jpg",
+    2: "https://uploads.onecompiler.io/43b6p73c4/44mvdp74r/10723.jpg",
+    3: "https://uploads.onecompiler.io/43b6p73c4/44mvdp74r/2828.jpg",
+    4: "https://uploads.onecompiler.io/43b6p73c4/44mvdp74r/10725.jpg",
+    5: "https://uploads.onecompiler.io/43b6p73c4/44mvdp74r/10728.jpg",
+    6: "https://uploads.onecompiler.io/43b6p73c4/44mvdp74r/10732.jpg",
+    8: "https://uploads.onecompiler.io/43b6p73c4/44mvdp74r/10733.jpg",
+    9: "https://uploads.onecompiler.io/43b6p73c4/44mvdp74r/10734.jpg",
+    10: "https://uploads.onecompiler.io/43b6p73c4/44mvdp74r/10735.jpg",
+    11: "https://uploads.onecompiler.io/43b6p73c4/44mvdp74r/10550.jpg"
+  };
+  
+  const PROCESS_IMAGES = {
+    4: "https://uploads.onecompiler.io/43b6p73c4/44mvdp74r/10725.jpg",
+    5: "https://uploads.onecompiler.io/43b6p73c4/44mvdp74r/10728.jpg",
+    8: "https://uploads.onecompiler.io/43b6p73c4/44mvdp74r/10733.jpg"
+  };
+  
+  // ============================================================
+  // MODULE DATA - Modules 6 and 7 are now COMBINED into one card
+  // ============================================================
+  const modulesList = [
+    { num: "1", title: "Digital Visual World Collage", desc: "A surreal digital collage combining tech iconography with dreamlike landscapes.", emoji: "🌍" },
+    { num: "2", title: "Observational Drawing (7 Elements)", desc: "Line, shape, form, space, texture, value, color — hand-drawn study.", emoji: "✏️" },
+    { num: "3", title: "Abstract Composition", desc: "Non-representational art using geometric shapes and emotional color fields.", emoji: "🔷" },
+    { num: "4", title: "Transformation Series (3 versions)", desc: "Evolution of a single subject through three distinct stylistic iterations.", emoji: "🔄" },
+    { num: "5", title: "Filipino-Inspired Pattern Design", desc: "Traditional motifs (banig, okir, habi) reimagined in contemporary palette.", emoji: "🇵🇭" },
+    { num: "6", title: "Drawing or Painting Artwork (Modules 6 & 7 Combined)", desc: "Traditional medium artwork — charcoal, watercolor, or acrylic study. One featured piece representing both modules.", emoji: "🎨🖼️" },
+    { num: "8", title: "Digital Poster", desc: "Event or advocacy poster with typography and visual hierarchy.", emoji: "📢" },
+    { num: "9", title: "Photo Narrative Series (3 photos)", desc: "A 3 photo narrative.", emoji: "📸" },
+    { num: "10", title: "Infographic (IT Topic)", desc: "Data visualization on cybersecurity / AI / web development trends.", emoji: "📊" },
+    { num: "11", title: "Meme Series Creation", desc: "Original memes blending internet culture with academic themes.", emoji: "😂" }
+  ];
+
+  // Lightbox functions
+  function openLightbox(imageSrc) {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    lightboxImg.src = imageSrc;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  
+  function closeLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  
+  // Handle image errors with nice placeholder
+  function handleImageError(imgElement, filename, containerType = 'module') {
+    const parent = imgElement.parentElement;
+    const placeholder = document.createElement('div');
+    placeholder.className = 'img-placeholder';
+    placeholder.innerHTML = `🖼️<span>${filename}</span><span style="font-size:0.6rem;">add your image</span>`;
+    parent.innerHTML = '';
+    parent.appendChild(placeholder);
+  }
+  
+  // Render Modules
+  function renderModules() {
+    const container = document.getElementById('modulesContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    
+    modulesList.forEach(mod => {
+      const card = document.createElement('div');
+      card.className = 'module-card';
+      const imgName = MODULE_IMAGES[mod.num] || `module${mod.num}.jpg`;
+      
+      // Add a special badge for the combined module 6
+      const combinedBadge = (mod.num === "6") ? '<div class="combined-badge">📌 Modules 6 & 7 Combined</div>' : '';
+      
+      card.innerHTML = `
+        <div class="module-img" style="position:relative;">
+          ${combinedBadge}
+          <img src="${imgName}" alt="Module ${mod.num}: ${mod.title}" loading="lazy" onerror="this.onerror=null; handleImageError(this, '${imgName}', 'module')">
+        </div>
+        <div class="module-info">
+          <div class="module-title">${mod.emoji} Module ${mod.num}: ${mod.title}</div>
+          <div class="module-desc">${mod.desc}</div>
+        </div>
+      `;
+      
+      const imgElement = card.querySelector('.module-img img');
+      if (imgElement && imgElement.src && !imgElement.src.includes('undefined')) {
+        imgElement.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const currentSrc = imgElement.src;
+          if (currentSrc && !currentSrc.includes('data:') && !currentSrc.includes('add your image')) {
+            openLightbox(currentSrc);
+          } else {
+            showToast(`📷 No image yet for Module ${mod.num}`);
+          }
+        });
+      } else {
+        card.querySelector('.module-img')?.addEventListener('click', () => {
+          showToast(`📷 Please add your image: ${imgName}`);
+        });
+      }
+      
+      card.addEventListener('click', (e) => {
+        if (e.target.tagName !== 'IMG') {
+          showToast(`📁 Module ${mod.num}: ${mod.title}`);
+        }
+      });
+      container.appendChild(card);
+    });
+  }
+  
+  // Render Process Gallery
+  function renderProcessGallery() {
+    const container = document.getElementById('processGallery');
+    if (!container) return;
+    
+    const processWorks = [
+      { moduleNum: 4, title: "Module 4: Transformation Series", desc: "3-version evolution: concept sketch → color study → final render with texture and glow effects.", emoji: "🔄" },
+      { moduleNum: 5, title: "Module 5: Filipino-Inspired Pattern", desc: "Traditional okir/banig motifs adapted into seamless digital pattern: research → draft → vector final.", emoji: "🇵🇭" },
+      { moduleNum: 8, title: "Module 8: Digital Poster", desc: "'Digital Poster' advocacy poster: thumbnail layouts → typography exploration → polished design.", emoji: "📢" }
+    ];
+    
+    container.innerHTML = '';
+    processWorks.forEach((work) => {
+      const card = document.createElement('div');
+      card.className = 'process-card';
+      const imgName = PROCESS_IMAGES[work.moduleNum] || `process_${work.moduleNum}.jpg`;
+      
+      card.innerHTML = `
+        <div class="process-img">
+          <img src="${imgName}" alt="${work.title} process" loading="lazy" onerror="this.onerror=null; handleImageError(this, '${imgName}', 'process')">
+        </div>
+        <div class="process-info">
+          <h4>${work.emoji} ${work.title}</h4>
+          <p>${work.desc}</p>
+        </div>
+      `;
+      
+      const imgElement = card.querySelector('.process-img img');
+      if (imgElement && imgElement.src && !imgElement.src.includes('undefined')) {
+        imgElement.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const currentSrc = imgElement.src;
+          if (currentSrc && !currentSrc.includes('data:') && !currentSrc.includes('add your image')) {
+            openLightbox(currentSrc);
+          } else {
+            showToast(`📷 No image yet for ${work.title}`);
+          }
+        });
+      } else {
+        card.querySelector('.process-img')?.addEventListener('click', () => {
+          showToast(`📷 Please add your image: ${imgName}`);
+        });
+      }
+      
+      card.addEventListener('click', (e) => {
+        if (e.target.tagName !== 'IMG') {
+          showToast(`📖 Process: ${work.title}`);
+        }
+      });
+      container.appendChild(card);
+    });
+  }
+  
+  // Toast message
+  function showToast(msg) {
+    let existingToast = document.querySelector('.custom-toast');
+    if (existingToast) existingToast.remove();
+    let toast = document.createElement('div');
+    toast.className = 'custom-toast';
+    toast.innerText = msg;
+    toast.style.position = 'fixed';
+    toast.style.bottom = '20px';
+    toast.style.left = '50%';
+    toast.style.transform = 'translateX(-50%)';
+    toast.style.backgroundColor = '#2a1a44';
+    toast.style.color = '#f0c0ff';
+    toast.style.padding = '8px 20px';
+    toast.style.borderRadius = '30px';
+    toast.style.backdropFilter = 'blur(12px)';
+    toast.style.border = '1px solid #f472b6';
+    toast.style.fontSize = '0.8rem';
+    toast.style.zIndex = '1001';
+    toast.style.fontFamily = 'Inter, sans-serif';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 1700);
+  }
+  
+  // Escape key to close lightbox
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeLightbox();
+    }
+  });
+  
+  // Glitter effect
+  let glitterInterval;
+  function initGlitter() {
+    const container = document.getElementById('glitterContainer');
+    if (!container) return;
+    if (glitterInterval) clearInterval(glitterInterval);
+    glitterInterval = setInterval(() => {
+      const spark = document.createElement('div');
+      spark.className = 'sparkle';
+      const size = Math.random() * 3 + 1.5;
+      spark.style.width = `${size}px`;
+      spark.style.height = `${size}px`;
+      spark.style.left = Math.random() * window.innerWidth + 'px';
+      spark.style.top = window.innerHeight + Math.random() * 20 + 'px';
+      spark.style.animationDuration = `${4 + Math.random() * 4}s`;
+      container.appendChild(spark);
+      setTimeout(() => spark.remove(), 5000);
+    }, 500);
+  }
+  
+  // Navigation
+  window.navigateTo = function(sectionId) {
+    const sections = ['coverSection', 'artistSection', 'modulesSection', 'processSection'];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden', id !== sectionId);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  
+  // Make functions globally available
+  window.handleImageError = handleImageError;
+  window.openLightbox = openLightbox;
+  window.closeLightbox = closeLightbox;
+  
+  window.addEventListener('load', () => {
+    renderModules();
+    renderProcessGallery();
+    initGlitter();
+    const sections = ['coverSection', 'artistSection', 'modulesSection', 'processSection'];
+    sections.forEach(id => {
+      if (id === 'coverSection') document.getElementById(id)?.classList.remove('hidden');
+      else document.getElementById(id)?.classList.add('hidden');
+    });
+  });
+</script>
+</body>
+</html>
